@@ -1,0 +1,48 @@
+.card-swap-container {
+  /* Using position relative instead of absolute for better flow in standard grids */
+  position: relative;
+  margin: 0 auto;
+  
+  /* Resetting the global positioning that pulls it to the bottom right */
+  /* transform: translate(5%, 20%);
+  transform-origin: bottom right; */
+
+  perspective: 900px;
+  overflow: visible;
+}
+
+/* More specific selector to ensure we don't conflict with Bootstrap's .card */
+.card-swap-container .card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 12px;
+  border: 1px solid #fff;
+  background: #242424; /* Adjusted to match site instead of pure black */
+  color: white; /* Ensure text works on dark background */
+
+  /* Center content within the cards */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (max-width: 768px) {
+  .card-swap-container {
+    transform: scale(0.75); /* removed translate part to keep it centered */
+  }
+}
+
+@media (max-width: 480px) {
+  .card-swap-container {
+    transform: scale(0.55); /* removed translate part to keep it centered */
+  }
+}
